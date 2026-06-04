@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+<div class="row" *ngIf="productarry.length>0;else nodata">
+    <div class="col-md-10 offset-1 mt-4" *ngFor="let prod of productarry">
+        <mat-card>
+            <mat-card-title class="text-primary">
+                 {{prod.pName}}
+            </mat-card-title>
+            <mat-card-content>
+             {{prod.Pdetail}}
+             <br>
+             <p><strong>{{prod.pStatus}}</strong></p>
+            </mat-card-content>
+            <mat-card-actions class=" d-flex justify-content-between">
+                <button (click)="onclick(prod.pId,All.Inprogress)" mat-raised-button color="primary" >Inprogress</button>
+                <button (click)="onclick(prod.pId,All.Dispatch)" mat-raised-button color="accent" >Dispatch</button>
+                <button (click)="onclick(prod.pId,All.Delivered)" mat-raised-button color="warn" >Delivered</button>
+
+
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+
+<ng-template #nodata>
+    <p class="alert alert-info">No Product Available!!!</p>
+
+</ng-template>
+

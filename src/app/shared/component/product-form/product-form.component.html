@@ -1,0 +1,32 @@
+
+
+
+
+
+
+<div class="card mt-4">
+    <div class="card-body">
+        <form #pform="ngForm" (ngSubmit)="onsubmit()">
+            <div class="form-group">
+                <label for="pName">PName</label>
+                <input
+                ngModel
+                required
+                name="pName"
+                 type="text" class="form-control">
+            </div>
+             <div class="form-group">
+                <label for="Pdetail">Pdetail</label>
+                <input
+                ngModel
+                required
+                name="Pdetail"
+                 type="text" class="form-control">
+            </div>
+            <button
+            [disabled]="pform.invalid"
+             mat-raised-button color="primary" class="w-100">Add Product</button>
+        </form>
+    </div>
+</div>
+
